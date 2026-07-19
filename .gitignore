@@ -42,3 +42,6 @@ test-results/
 htmlcov/
 .pyre/
 .cache/
+
+# E2E test database
+apps/backend/e2e_test.db
