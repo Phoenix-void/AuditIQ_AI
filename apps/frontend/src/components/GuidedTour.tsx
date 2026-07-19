@@ -68,8 +68,12 @@ export function GuidedTour() {
       aria-modal="true"
       aria-label="Product walkthrough"
       data-tour-step={current.target}
+      onClick={finish}
     >
-      <div className="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
+      <div
+        className="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
         <h2 className="mb-2 text-lg font-semibold text-slate-50">{current.title}</h2>
         <p className="mb-6 text-sm text-slate-300">{current.body}</p>
         <div className="flex items-center justify-between">

@@ -1,6 +1,21 @@
+import { useNavigate } from 'react-router-dom';
 import { Button } from './Button';
+import { useAuthStore } from '../store/authStore';
 
 export function Hero() {
+  const navigate = useNavigate();
+  const token = useAuthStore((s) => s.token);
+
+  function startAudit() {
+    // Authenticated users go straight to the audit builder; otherwise they
+    // register (which then routes through onboarding into the first audit).
+    navigate(token ? '/audit' : '/register');
+  }
+
+  function explorePlatform() {
+    navigate('/about');
+  }
+
   return (
     <section className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-6 py-20 text-center lg:px-8">
       <div className="inline-flex rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-sm text-indigo-300">
@@ -15,8 +30,8 @@ export function Hero() {
         </p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button>Start your audit</Button>
-        <Button variant="secondary">Explore platform</Button>
+        <Button onClick={startAudit}>Start your audit</Button>
+        <Button variant="secondary" onClick={explorePlatform}>Explore platform</Button>
       </div>
     </section>
   );
