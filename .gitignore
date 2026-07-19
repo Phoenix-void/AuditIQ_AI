@@ -1,0 +1,44 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node
+node_modules/
+dist/
+build/
+coverage/
+.pnpm-store/
+.npm/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Env files
+.env
+.env.local
+.env.*.local
+apps/frontend/.env
+apps/backend/.env
+
+# Logs
+*.log
+logs/
+
+# Tooling
+playwright-report/
+test-results/
+htmlcov/
+.pyre/
+.cache/

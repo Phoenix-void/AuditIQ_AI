@@ -1,0 +1,40 @@
+# Local / staging orchestration for AuditIQ services.
+# Usage: docker compose -f deployment/docker-compose.yml up --build
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://auditiq:auditiq@db:5432/auditiq
+      - REDIS_URL=redis://redis:6379/0
+      - APP_ENV=production
+    depends_on:
+      - db
+      - redis
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=auditiq
+      - POSTGRES_PASSWORD=auditiq
+      - POSTGRES_DB=auditiq
+    volumes:
+      - auditiq_db:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+
+volumes:
+  auditiq_db:

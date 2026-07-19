@@ -1,0 +1,59 @@
+# Gitleaks configuration for AuditIQ
+# Detects secrets and sensitive information in the codebase
+
+title = "AuditIQ Gitleaks Configuration"
+
+[extend]
+# Use the default gitleaks rules
+useDefault = true
+
+[[rules]]
+id = "auditiq-supabase-key"
+description = "Detected a Supabase service role key"
+regex = '''supabase_service_role_key\s*=\s*["']?([a-zA-Z0-9_-]{20,})["']?'''
+tags = ["supabase", "secret"]
+
+[[rules]]
+id = "auditiq-stripe-key"
+description = "Detected a Stripe secret key"
+regex = '''sk_(live|test)_[0-9a-zA-Z]{24,}'''
+tags = ["stripe", "secret"]
+
+[[rules]]
+id = "auditiq-openai-key"
+description = "Detected an OpenAI API key"
+regex = '''sk-[a-zA-Z0-9]{20,}'''
+tags = ["openai", "secret"]
+
+[[rules]]
+id = "auditiq-gemini-key"
+description = "Detected a Gemini API key"
+regex = '''AIza[0-9A-Za-z_-]{35}'''
+tags = ["gemini", "secret"]
+
+[[rules]]
+id = "auditiq-jwt-secret"
+description = "Detected a JWT secret key"
+regex = '''(?i)(jwt|secret)[_-]?key\s*=\s*["']([a-zA-Z0-9]{16,})["']'''
+tags = ["jwt", "secret"]
+
+[allowlist]
+# Files to ignore
+paths = [
+    '''\.venv/''',
+    '''node_modules/''',
+    '''\.git/''',
+    '''dist/''',
+    '''build/''',
+    '''coverage/''',
+    '''\.pytest_cache/''',
+    '''__pycache__/''',
+]
+
+# Allowlist specific patterns
+regexes = [
+    '''your-.*-key''',
+    '''example-key''',
+    '''test-.*-key''',
+    '''placeholder''',
+]

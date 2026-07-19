@@ -1,0 +1,11 @@
+{
+  "name": "auditiq-monorepo",
+  "private": true,
+  "scripts": {
+    "backend:test": "cd apps/backend && python -m pytest",
+    "backend:lint": "cd apps/backend && python -m compileall app tests",
+    "frontend:test": "cd apps/frontend && npm run test -- --run",
+    "frontend:lint": "cd apps/frontend && npm run lint",
+    "validate": "npm run backend:lint && npm run backend:test && npm run frontend:lint && npm run frontend:test"
+  }
+}

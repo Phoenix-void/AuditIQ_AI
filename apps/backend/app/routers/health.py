@@ -1,0 +1,15 @@
+from fastapi import APIRouter
+
+from app.schemas import HealthResponse
+
+router = APIRouter(prefix="/health", tags=["health"])
+
+
+@router.get("", response_model=HealthResponse)
+def health() -> HealthResponse:
+    return HealthResponse(status="ok")
+
+
+@router.get("/ready", response_model=HealthResponse)
+def readiness() -> HealthResponse:
+    return HealthResponse(status="ready")
