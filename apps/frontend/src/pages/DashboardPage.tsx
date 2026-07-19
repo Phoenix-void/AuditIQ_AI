@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { StatsCard } from '../components/StatsCard';
 import { Button } from '../components/Button';
+import { useAuthStore } from '../store/authStore';
 
 const API_BASE = '/api/v1';
 
@@ -55,19 +56,34 @@ export function DashboardPage() {
 
   const token = typeof localStorage !== 'undefined' ? localStorage.getItem('auditiq-auth') : null;
   const authToken = token ? JSON.parse(token)?.state?.token : null;
+  const navigate = useNavigate();
+  const clearToken = useAuthStore((state) => state.clearToken);
+
+  // If the session is no longer valid (e.g. expired token), clear it and send
+  // the user back to login instead of repeatedly firing 401 requests.
+  const handleUnauthorized = useCallback(() => {
+    clearToken();
+    navigate('/login', { replace: true });
+  }, [clearToken, navigate]);
 
   const loadSummary = useCallback(() => {
     setSummaryState('loading');
     fetch(`${API_BASE}/dashboard/summary`, {
       headers: authToken ? { Authorization: `Bearer ${authToken}` } : {},
     })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((r) => {
+        if (r.status === 401) {
+          handleUnauthorized();
+          return Promise.reject();
+        }
+        return r.ok ? r.json() : Promise.reject();
+      })
       .then((data: DashboardSummary) => {
         setSummary(data);
         setSummaryState('ready');
       })
       .catch(() => setSummaryState('error'));
-  }, [authToken]);
+  }, [authToken, handleUnauthorized]);
 
   const loadAudits = useCallback(() => {
     setAuditState('loading');
@@ -82,13 +98,19 @@ export function DashboardPage() {
     fetch(`${API_BASE}/dashboard/audits?${params.toString()}`, {
       headers: authToken ? { Authorization: `Bearer ${authToken}` } : {},
     })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((r) => {
+        if (r.status === 401) {
+          handleUnauthorized();
+          return Promise.reject();
+        }
+        return r.ok ? r.json() : Promise.reject();
+      })
       .then((data: AuditList) => {
         setAudits(data);
         setAuditState(data.items.length === 0 ? 'empty' : 'ready');
       })
       .catch(() => setAuditState('error'));
-  }, [authToken, page, statusFilter, search]);
+  }, [authToken, page, statusFilter, search, handleUnauthorized]);
 
   useEffect(() => {
     loadSummary();
