@@ -13,12 +13,11 @@ from app.logging import security_logger, SECURITY
 from app.models.audit import Audit
 from app.models.business import Business
 from app.models.data_access_log import DataAccessLog
-from app.models.report import Report
 from app.models.subscription import Subscription
 from app.models.uploaded_file import UploadedFile
 from app.models.user import User
 from app.models.webhook import Webhook
-from app.models.workspace import Workspace, WorkspaceMember
+from app.models.workspace import WorkspaceMember
 
 
 def log_data_access(

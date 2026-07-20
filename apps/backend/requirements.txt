@@ -1,6 +1,41 @@
+# AuditIQ backend dependencies
+# Core web framework
 fastapi==0.115.0
 uvicorn[standard]==0.32.0
+pydantic==2.13.4
 pydantic-settings==2.3.0
+email-validator==2.3.0
+
+# Database
+sqlalchemy==2.0.51
+alembic==1.18.5
+
+# Auth & security
+pyjwt==2.13.0
+passlib==1.7.4
+bcrypt==4.1.2
+
+# Cache / queue
 redis==5.2.1
+celery==5.4.0
+
+# File handling & reporting
 python-multipart==0.0.32
 reportlab==4.2.5
+
+# HTTP client for outbound integrations
+httpx==0.28.1
+
+# Utilities
+python-dotenv==1.2.2
+pyyaml==6.0.3
+
+# AI providers (optional — imported lazily when API keys are configured)
+# openai==1.54.0
+# google-generativeai==0.8.3
+
+# Payments (optional — imported lazily when Stripe keys are configured)
+# stripe==11.3.0
+
+# Supabase client (optional — imported lazily when configured)
+# supabase==2.10.0

@@ -5,8 +5,6 @@ Templates use simple string formatting; no external templating engine required.
 """
 from __future__ import annotations
 
-from typing import Any
-
 APP_NAME = "AuditIQ"
 BASE_URL = "https://app.auditiq.com"
 

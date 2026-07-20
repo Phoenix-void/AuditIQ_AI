@@ -9,8 +9,6 @@ import smtplib
 from email.message import EmailMessage
 from typing import Optional
 
-from sqlalchemy.orm import Session
-
 from app.config import settings
 from app.email_templates import (
     render_audit_ready_email,

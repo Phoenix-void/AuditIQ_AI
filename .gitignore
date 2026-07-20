@@ -1,12 +1,15 @@
 # Operating system
 .DS_Store
 Thumbs.db
+ehthumbs.db
+Desktop.ini
 
-# Editors
+# Editors / IDE
 .vscode/
 .idea/
 *.swp
 *.swo
+*.swn
 
 # Node
 node_modules/
@@ -15,6 +18,7 @@ build/
 coverage/
 .pnpm-store/
 .npm/
+.eslintcache
 
 # Python
 __pycache__/
@@ -24,24 +28,42 @@ __pycache__/
 .ruff_cache/
 .venv/
 venv/
+env/
+*.egg-info/
+htmlcov/
+.pyre/
 
-# Env files
+# Env files (secrets — never commit)
 .env
 .env.local
 .env.*.local
 apps/frontend/.env
 apps/backend/.env
 
+# Databases (local dev artifacts)
+*.db
+*.sqlite
+*.sqlite3
+apps/backend/*.db
+apps/backend/e2e_test.db
+
+# Build / type info
+*.tsbuildinfo
+*.tsbuildinfo.*
+
 # Logs
 *.log
 logs/
+*.err
+*.out
 
-# Tooling
+# Tooling / test output
 playwright-report/
 test-results/
-htmlcov/
-.pyre/
 .cache/
+.husky/_
 
-# E2E test database
-apps/backend/e2e_test.db
+# OS / temp
+tmp/
+temp/
+*.tmp

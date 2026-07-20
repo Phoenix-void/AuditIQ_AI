@@ -16,6 +16,12 @@ export default [
       globals: {
         ...globals.browser,
         ...globals.node,
+        React: 'readonly',
+        JSX: 'readonly',
+        RequestInit: 'readonly',
+        Response: 'readonly',
+        Blob: 'readonly',
+        Request: 'readonly',
       },
       parser: tsParser,
       parserOptions: {

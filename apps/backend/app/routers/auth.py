@@ -1,6 +1,5 @@
-from fastapi import APIRouter, Depends, HTTPException, status
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, HTTPException, status
+from fastapi.security import HTTPBearer
 
 from app.analytics import FunnelEvent, track_event
 from app.audit_trail import AuditAction, log_audit_event

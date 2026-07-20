@@ -6,7 +6,6 @@ Tokens are HMAC-signed JWTs carrying the user id and a purpose claim.
 from __future__ import annotations
 
 import secrets
-import time
 from datetime import datetime, timedelta, timezone
 from typing import Any
 

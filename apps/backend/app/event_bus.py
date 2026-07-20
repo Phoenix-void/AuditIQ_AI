@@ -25,7 +25,6 @@ from app.events import (
 from app.logging import audit_logger, AUDIT
 from app.queue import (
     QUEUE_AI_COMPLETED,
-    QUEUE_AI_PROCESSING,
     QUEUE_AUDIT,
     QUEUE_NOTIFICATIONS,
     QUEUE_WEBHOOKS,
